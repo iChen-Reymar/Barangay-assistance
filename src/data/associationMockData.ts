@@ -26,6 +26,7 @@ export interface MemberAttachment {
 export interface AssociationMember {
   id: string
   name: string
+  birthDate?: string
   age: number
   contactNumber: string
   address: string

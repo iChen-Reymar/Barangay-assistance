@@ -3,6 +3,7 @@ import { Button } from '../ui/Button'
 import { Badge } from '../ui/Badge'
 import type { AssociationMember, VulnerabilityLevel } from '../../data/associationMockData'
 import { memberPositionLabel, splitMemberPosition } from '../../data/memberPositions'
+import { isSeniorAge, memberAge } from '../../utils/age'
 
 interface MemberViewModalProps {
   open: boolean
@@ -50,9 +51,13 @@ export function MemberViewModal({ open, onClose, member, onEdit }: MemberViewMod
             <dt className="text-[10px] font-semibold uppercase text-gray-400">Position</dt>
             <dd className="mt-0.5 text-gray-900">{memberPositionLabel(roster.position)}</dd>
           </div>
+          {selected.birthDate ? <div>
+            <dt className="text-[10px] font-semibold uppercase text-gray-400">Birthdate</dt>
+            <dd className="mt-0.5 text-gray-900">{selected.birthDate}</dd>
+          </div> : null}
           <div>
             <dt className="text-[10px] font-semibold uppercase text-gray-400">Age</dt>
-            <dd className="mt-0.5 text-gray-900">{selected.age}</dd>
+            <dd className="mt-0.5 text-gray-900">{memberAge(selected)}</dd>
           </div>
           <div>
             <dt className="text-[10px] font-semibold uppercase text-gray-400">Family Size</dt>
@@ -100,7 +105,7 @@ export function MemberViewModal({ open, onClose, member, onEdit }: MemberViewMod
           </div>
           <div>
             <dt className="text-[10px] font-semibold uppercase text-gray-400">Senior Citizen</dt>
-            <dd className="mt-0.5 text-gray-900">{selected.isSenior ? 'Yes' : 'No'}</dd>
+            <dd className="mt-0.5 text-gray-900">{isSeniorAge(memberAge(selected)) ? 'Yes' : 'No'}</dd>
           </div>
           <div>
             <dt className="text-[10px] font-semibold uppercase text-gray-400">PWD</dt>

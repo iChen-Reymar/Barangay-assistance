@@ -26,6 +26,7 @@ const syncRetryPolicy = await import('../src/services/syncRetryPolicy.ts')
 const aidRecords = await import('../src/services/aidRecordStorage.ts')
 const contactNumber = await import('../src/utils/contactNumber.ts')
 const authClaims = await import('../src/services/authClaims.ts')
+const age = await import('../src/utils/age.ts')
 
 test('non-remembered Supabase sessions stay in session storage', () => {
   persistence.setRememberSession(false)
@@ -125,6 +126,15 @@ test('legacy temporary housing values normalize to renter', () => {
   assert.equal(housingCondition.normalizeHousingCondition('Temporary'), 'Renter')
   assert.equal(housingCondition.normalizeHousingCondition('Temporary/Salvaged'), 'Renter')
   assert.equal(housingCondition.normalizeHousingCondition('Concrete'), 'Concrete')
+})
+
+test('birthdate determines age and senior citizen status', () => {
+  const beforeBirthday = new Date(2026, 11, 4)
+  assert.equal(age.ageFromBirthDate('1966-12-05', beforeBirthday), 59)
+  assert.equal(age.ageFromBirthDate('1966-12-04', beforeBirthday), 60)
+  assert.equal(age.isSeniorAge(59), false)
+  assert.equal(age.isSeniorAge(60), true)
+  assert.equal(age.ageFromBirthDate('2027-01-01', beforeBirthday), null)
 })
 
 test('final list generation requires the persisted Staff-review transition', () => {

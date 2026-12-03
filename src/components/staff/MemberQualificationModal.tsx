@@ -12,6 +12,7 @@ import {
   updateStaffBeneficiary,
 } from '../../services/staffBeneficiaryStorage'
 import type { AssociationMember } from '../../data/associationMockData'
+import { isSeniorAge, memberAge } from '../../utils/age'
 import type { StaffBeneficiary } from '../../data/staffMockData'
 
 interface MemberQualificationModalProps {
@@ -137,7 +138,7 @@ function MemberReview({
     familySize: assessment?.familySize ?? member.familySize,
     monthlyIncome: assessment?.monthlyIncome ?? member.monthlyIncome ?? 0,
     workingHouseholdMembers: assessment?.workingHouseholdMembers ?? member.workingHouseholdMembers ?? 0,
-    age: assessment?.age ?? member.age,
+    age: member.birthDate ? memberAge(member) : assessment?.age ?? member.age,
     employmentStatus: assessment?.employmentStatus ?? member.employmentStatus ?? '',
     housingCondition: assessment?.housingCondition ?? member.housingCondition ?? '',
   }))
@@ -165,7 +166,7 @@ function MemberReview({
       familySize: form.familySize,
       monthlyIncome: form.monthlyIncome,
       workingHouseholdMembers: form.workingHouseholdMembers,
-      age: form.age,
+      age: member.birthDate ? memberAge(member) : form.age,
       contactNumber: member.contactNumber,
       address: member.address,
       employmentStatus: form.employmentStatus,
@@ -174,7 +175,7 @@ function MemberReview({
       verification: 'VERIFIED',
       vulnerabilityIndicators: assessment?.vulnerabilityIndicators ?? [
         ...(member.isPwd ? ['PWD Member (Person with Disability)'] : []),
-        ...(member.isSenior ? ['Elderly Member (60+)'] : []),
+        ...(isSeniorAge(memberAge(member)) ? ['Elderly Member (60+)'] : []),
       ],
     }
     if (assessment) updateStaffBeneficiary(record)
@@ -206,7 +207,8 @@ function MemberReview({
         </h3>
         <dl className="grid gap-3 rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm sm:grid-cols-2">
           <Field label="Association" value={association} />
-          <Field label="Age" value={String(member.age || 0)} />
+          {member.birthDate ? <Field label="Birthdate" value={member.birthDate} /> : null}
+          <Field label="Age" value={String(memberAge(member) || 0)} />
           <Field label="Contact Number" value={member.contactNumber || '—'} />
           <Field label="Family Size" value={String(member.familySize || 0)} />
           <Field label="Address" value={member.address || '—'} wide />
@@ -214,7 +216,7 @@ function MemberReview({
           <Field label="Membership" value={member.membershipStatus} />
           <Field label="Assistance Status" value={member.assistanceStatus} />
           <Field label="Vulnerability" value={member.vulnerabilitySource === 'ml' ? `${member.vulnerability} · ${member.vulnerabilityScore ?? '—'}/100` : 'Awaiting AI generation'} />
-          <Field label="Senior Citizen" value={member.isSenior ? 'Yes' : 'No'} />
+          <Field label="Senior Citizen" value={isSeniorAge(memberAge(member)) ? 'Yes' : 'No'} />
           <Field label="PWD" value={member.isPwd ? 'Yes' : 'No'} />
           <Field label="Verification" value={verified ? 'VERIFIED' : 'UNVERIFIED'} />
           {member.notes ? <Field label="Notes" value={member.notes} wide /> : null}
@@ -237,7 +239,13 @@ function MemberReview({
             <Input label="Family Size" type="number" min={1} value={form.familySize || ''} onChange={(value) => setForm((current) => ({ ...current, familySize: Number(value) || 0 }))} />
             <Input label="Monthly Income" type="number" min={0.01} step="0.01" value={form.monthlyIncome || ''} onChange={(value) => setForm((current) => ({ ...current, monthlyIncome: Number(value) || 0 }))} />
             <Input label="Working Members" type="number" min={0} max={form.familySize} value={form.workingHouseholdMembers} onChange={(value) => setForm((current) => ({ ...current, workingHouseholdMembers: Number(value) || 0 }))} />
-            <Input label="Age" type="number" min={1} value={form.age || ''} onChange={(value) => setForm((current) => ({ ...current, age: Number(value) || 0 }))} />
+            {member.birthDate ? (
+              <label className="text-xs font-semibold uppercase text-gray-500">Age from birthdate
+                <input readOnly value={memberAge(member)} className={`${inputClass} cursor-not-allowed bg-gray-100 text-gray-600`} />
+              </label>
+            ) : (
+              <Input label="Age (legacy record)" type="number" min={1} value={form.age || ''} onChange={(value) => setForm((current) => ({ ...current, age: Number(value) || 0 }))} />
+            )}
             <label className="text-xs font-semibold uppercase text-gray-500">Employment
               <select required value={form.employmentStatus} onChange={(event) => setForm((current) => ({ ...current, employmentStatus: event.target.value }))} className={inputClass}>
                 <option value="">Select status</option><option>Employed</option><option>Self-Employed</option><option>Seasonal Worker</option><option>Unemployed</option>

@@ -8,6 +8,7 @@ import type {
   MemberStatus,
 } from '../../data/associationMockData'
 import { memberPositions, splitMemberPosition } from '../../data/memberPositions'
+import { ageFromBirthDate, isSeniorAge, todayIsoDate } from '../../utils/age'
 
 export type MemberFormInput = Omit<AssociationMember, 'id' | 'assistanceStatus'>
 
@@ -21,6 +22,7 @@ interface MemberFormModalProps {
 
 const emptyForm: MemberFormInput = {
   name: '',
+  birthDate: '',
   age: 18,
   contactNumber: '',
   address: '',
@@ -57,6 +59,7 @@ export function MemberFormModal({
       const roster = splitMemberPosition(initialValues)
       setForm({
         name: initialValues.name,
+        birthDate: initialValues.birthDate ?? '',
         age: initialValues.age,
         contactNumber: initialValues.contactNumber,
         address: initialValues.address,
@@ -98,8 +101,13 @@ export function MemberFormModal({
       setError('Address is required.')
       return
     }
-    if (form.age < 1) {
-      setError('Age must be at least 1.')
+    const calculatedAge = form.birthDate ? ageFromBirthDate(form.birthDate) : null
+    if (!form.birthDate) {
+      setError('Birthdate is required.')
+      return
+    }
+    if (calculatedAge === null) {
+      setError('Enter a valid birthdate that is not in the future.')
       return
     }
     if ((form.monthlyIncome ?? 0) <= 0) {
@@ -120,6 +128,8 @@ export function MemberFormModal({
     }
     onSave({
       ...form,
+      age: calculatedAge,
+      isSenior: isSeniorAge(calculatedAge),
       name: form.name.trim(),
       contactNumber: form.contactNumber.trim(),
       address: form.address.trim(),
@@ -220,8 +230,16 @@ export function MemberFormModal({
               <input required type="number" min={0} max={form.familySize} value={form.workingHouseholdMembers ?? 0} onChange={(e) => setForm((prev) => ({ ...prev, workingHouseholdMembers: Number(e.target.value) || 0 }))} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-gray-600">Age</label>
-              <input required type="number" min={1} value={form.age || ''} onChange={(e) => setForm((prev) => ({ ...prev, age: Number(e.target.value) || 0 }))} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
+              <label className="mb-1 block text-xs font-semibold text-gray-600">Birthdate</label>
+              <input required type="date" max={todayIsoDate()} value={form.birthDate ?? ''} onChange={(e) => {
+                const birthDate = e.target.value
+                const age = ageFromBirthDate(birthDate) ?? 0
+                setForm((prev) => ({ ...prev, birthDate, age, isSenior: isSeniorAge(age) }))
+              }} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-gray-600">Calculated age</label>
+              <input readOnly value={form.birthDate ? form.age : ''} placeholder="Select birthdate" className="w-full cursor-not-allowed rounded-lg border border-gray-200 bg-gray-100 px-3 py-2 text-sm text-gray-600" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-gray-600">Employment</label>
@@ -267,15 +285,9 @@ export function MemberFormModal({
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <label className="flex items-center gap-2 text-sm text-gray-700">
-            <input
-              type="checkbox"
-              checked={form.isSenior}
-              onChange={(e) => setForm((prev) => ({ ...prev, isSenior: e.target.checked }))}
-              className="rounded border-gray-300 text-primary focus:ring-primary"
-            />
-            Senior Citizen
-          </label>
+          <span className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+            Senior Citizen: <strong>{form.birthDate ? (form.isSenior ? 'Yes' : 'No') : 'Select birthdate'}</strong>
+          </span>
           <label className="flex items-center gap-2 text-sm text-gray-700">
             <input
               type="checkbox"

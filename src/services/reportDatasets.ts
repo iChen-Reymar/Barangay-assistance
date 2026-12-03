@@ -5,6 +5,7 @@ import { getAssistanceItems } from './decisionStorage'
 import { getAidRecords } from './aidRecordStorage'
 import { getAssociationMembers } from './memberStorage'
 import { getPrograms } from './programStorage'
+import { isSeniorAge, memberAge } from '../utils/age'
 import { getPrivacySettings, maskEmail, maskIp, maskPhone } from './privacyStorage'
 import type { WorkbookSheet } from '../utils/xlsxExport'
 
@@ -79,11 +80,11 @@ function beneficiarySheets(): ReportSheet[] {
         .sort((left, right) => left.name.localeCompare(right.name))
         .map((member) => [
           member.name,
-          member.age,
+          memberAge(member),
           member.familySize,
           member.address,
           phone(member.contactNumber),
-          yesNo(member.isSenior),
+          yesNo(isSeniorAge(memberAge(member))),
           yesNo(member.isPwd),
           member.vulnerability,
           member.membershipStatus,
@@ -122,8 +123,8 @@ function vulnerabilitySheet(): ReportSheet {
       member.associationName ?? '',
       member.vulnerability,
       member.familySize,
-      member.age,
-      yesNo(member.isSenior),
+      memberAge(member),
+      yesNo(isSeniorAge(memberAge(member))),
       yesNo(member.isPwd),
     ]),
   }

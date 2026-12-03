@@ -195,6 +195,7 @@ async function saveMembers(rows) {
     id: row.id,
     association_name: linkedText(row.associationName),
     name: row.name,
+    birth_date: row.birthDate || null,
     age: Number(row.age ?? 0),
     contact_number: row.contactNumber,
     address: row.address,
@@ -653,7 +654,7 @@ async function loadStores(actor) {
         associationName: item.associationName || members[index].association_name || undefined,
       })))
     } else push('barangay_association_members', members.map((row) => ({
-      id: row.id, name: row.name, age: row.age, contactNumber: row.contact_number, address: row.address,
+      id: row.id, name: row.name, birthDate: row.birth_date ?? row.payload?.birthDate ?? undefined, age: row.age, contactNumber: row.contact_number, address: row.address,
       dateJoined: row.date_joined, familySize: row.family_size, isPwd: yes(row.is_pwd), isSenior: yes(row.is_senior),
       membershipStatus: row.membership_status, vulnerability: row.vulnerability,
       assistanceStatus: row.assistance_status, notes: row.notes ?? undefined,

@@ -70,6 +70,7 @@ create table if not exists public.association_members (
   id text primary key,
   association_name text,
   name text not null,
+  birth_date date,
   age integer not null default 0 check (age >= 0),
   contact_number text not null default '',
   address text not null default '',
@@ -359,6 +360,7 @@ alter table public.associations add column if not exists payload jsonb not null 
 alter table public.association_profiles add column if not exists payload jsonb not null default '{}'::jsonb;
 alter table public.association_members add column if not exists association_name text;
 alter table public.association_members add column if not exists age integer not null default 0;
+alter table public.association_members add column if not exists birth_date date;
 alter table public.association_members add column if not exists address text not null default '';
 alter table public.association_members add column if not exists date_joined text not null default '';
 alter table public.association_members add column if not exists family_size integer not null default 0;

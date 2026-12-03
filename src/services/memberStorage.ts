@@ -5,6 +5,7 @@ import {
 import { notifyDocumentRejected } from './associationNotificationStorage'
 import { ensureAssociationFromUser } from './associationStorage'
 import { normalizeHousingCondition } from '../utils/housingCondition'
+import { isSeniorAge, memberAge } from '../utils/age'
 
 const MEMBERS_KEY = 'barangay_association_members'
 const DETAILS_KEY = 'barangay_association_details'
@@ -14,10 +15,15 @@ function readMembers(): AssociationMember[] {
   const raw = localStorage.getItem(MEMBERS_KEY)
   if (!raw) return []
   try {
-    return (JSON.parse(raw) as AssociationMember[]).map((member) => ({
-      ...member,
-      housingCondition: normalizeHousingCondition(member.housingCondition),
-    }))
+    return (JSON.parse(raw) as AssociationMember[]).map((member) => {
+      const age = memberAge(member)
+      return {
+        ...member,
+        age,
+        isSenior: member.birthDate ? isSeniorAge(age) : member.isSenior || isSeniorAge(age),
+        housingCondition: normalizeHousingCondition(member.housingCondition),
+      }
+    })
   } catch {
     return []
   }
