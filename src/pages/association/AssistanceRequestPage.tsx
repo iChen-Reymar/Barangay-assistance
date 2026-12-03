@@ -5,7 +5,7 @@ import { DashboardNavbar } from '../../components/layout/DashboardNavbar'
 import { Button } from '../../components/ui/Button'
 import { getActivePrograms, subscribeProgramStorage } from '../../services/programStorage'
 import { submitAssociationAssistanceRequest } from '../../services/decisionStorage'
-import { getAssociationDetails } from '../../services/memberStorage'
+import { getAssociationDetails, getAssociationMembers } from '../../services/memberStorage'
 import type { AssistanceProgram } from '../../data/programsMockData'
 import { useAuth } from '../../context/useAuth'
 import { buildChanges, logAuditEvent } from '../../services/auditStorage'
@@ -21,7 +21,9 @@ export default function AssistanceRequestPage() {
   const [program, setProgram] = useState('')
 
   useEffect(() => subscribeProgramStorage(() => setPrograms(getActivePrograms())), [])
-  const [memberCount, setMemberCount] = useState('')
+  const activeMemberCount = getAssociationMembers(associationName).filter(
+    (member) => member.membershipStatus === 'ACTIVE',
+  ).length
   const [purpose, setPurpose] = useState('')
   const [requestedAssistance, setRequestedAssistance] = useState('')
   const [supportingInfo, setSupportingInfo] = useState('')
@@ -33,7 +35,7 @@ export default function AssistanceRequestPage() {
       id: requestId,
       association: associationName,
       program,
-      memberCount: Number(memberCount),
+      memberCount: activeMemberCount,
       purpose,
       requestedAssistance,
       supportingInfo,
@@ -57,7 +59,6 @@ export default function AssistanceRequestPage() {
     })
     setSubmitted(true)
     setProgram('')
-    setMemberCount('')
     setPurpose('')
     setRequestedAssistance('')
     setSupportingInfo('')
@@ -110,17 +111,14 @@ export default function AssistanceRequestPage() {
                 </select>
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-gray-500">Number of Members</label>
-                <input
-                  type="number"
-                  required
-                  min="1"
-                  value={memberCount}
-                  onChange={(e) => setMemberCount(e.target.value)}
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                  placeholder="e.g. 25"
-                />
+              <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2">
+                <p className="text-xs font-semibold uppercase text-gray-600">Registered active members</p>
+                <p className="mt-1 text-sm font-bold text-gray-900">
+                  {activeMemberCount} {activeMemberCount === 1 ? 'member' : 'members'}
+                </p>
+                <p className="mt-1 text-xs text-gray-600">
+                  This count is calculated from the active registered member roster and cannot be edited in a request.
+                </p>
               </div>
 
               <div>

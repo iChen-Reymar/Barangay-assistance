@@ -309,7 +309,20 @@ async function saveNotifications(rows) {
 
 async function saveRequests(rows, operation) {
   if (!Array.isArray(rows)) return
-  const mappedRows = rows.map((row) => {
+  const securedRows = await Promise.all(rows.map(async (row) => {
+    const associationName = linkedText(row.association)
+    const { count, error } = await supabase
+      .from('association_members')
+      .select('*', { count: 'exact', head: true })
+      .eq('association_name', associationName)
+      .eq('membership_status', 'ACTIVE')
+    if (error) throw new Error(error.message)
+    return {
+      ...row,
+      details: { ...(row.details ?? {}), memberCount: count ?? 0 },
+    }
+  }))
+  const mappedRows = securedRows.map((row) => {
     const details = row.details ?? {}
     return {
       id: row.id,
@@ -354,7 +367,7 @@ async function saveRequests(rows, operation) {
   } else {
     throw new Error('An explicit assistance-request write operation is required.')
   }
-  for (const row of rows) {
+  for (const row of securedRows) {
     const documents = (row.documents ?? []).map((doc) => ({
       id: String(doc.id).startsWith(`${row.id}:`) ? doc.id : `${row.id}:${doc.id}`,
       request_id: row.id,
