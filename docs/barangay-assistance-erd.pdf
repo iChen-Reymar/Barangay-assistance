@@ -1,0 +1,180 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1224 792] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 7737 >>
+stream
+0.035 0.1 0.16 rg 0 0 1224 792 re f
+1 1 1 rg 30 720 1164 48 re f
+0.04 0.18 0.28 rg BT /B 18 Tf 48 746 Td (Barangay Assistance System - Entity Relationship Diagram) Tj ET
+0.22 0.28 0.34 rg BT /R 9 Tf 48 730 Td (Typed V3 design: UUID primary and foreign keys, native date, timestamp, numeric, integer, and boolean fields.) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 35 590 180 80 re B
+0.08 0.35 0.53 rg 35 647 180 23 re f
+1 1 1 rg BT /B 8 Tf 42 654 Td (USERS) Tj ET
+0 0 0 rg BT /R 7 Tf 42 633 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 620 Td (FK auth_user_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 607 Td (email : text \(unique\)) Tj ET
+0 0 0 rg BT /R 7 Tf 42 594 Td (role / status : text) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 240 590 180 80 re B
+0.08 0.35 0.53 rg 240 647 180 23 re f
+1 1 1 rg BT /B 8 Tf 247 654 Td (ASSOCIATIONS) Tj ET
+0 0 0 rg BT /R 7 Tf 247 633 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 247 620 Td (FK head_user_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 247 607 Td (name : text \(unique\)) Tj ET
+0 0 0 rg BT /R 7 Tf 247 594 Td (member_count : integer) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 445 590 180 80 re B
+0.08 0.35 0.53 rg 445 647 180 23 re f
+1 1 1 rg BT /B 8 Tf 452 654 Td (MEMBERS) Tj ET
+0 0 0 rg BT /R 7 Tf 452 633 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 620 Td (FK association_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 607 Td (birth_date : date) Tj ET
+0 0 0 rg BT /R 7 Tf 452 594 Td (family_size : integer) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 650 590 180 80 re B
+0.08 0.35 0.53 rg 650 647 180 23 re f
+1 1 1 rg BT /B 8 Tf 657 654 Td (PROGRAMS) Tj ET
+0 0 0 rg BT /R 7 Tf 657 633 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 657 620 Td (budget_allocation : numeric) Tj ET
+0 0 0 rg BT /R 7 Tf 657 607 Td (starts_on : date) Tj ET
+0 0 0 rg BT /R 7 Tf 657 594 Td (ends_on : date) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 855 577 180 93 re B
+0.08 0.35 0.53 rg 855 647 180 23 re f
+1 1 1 rg BT /B 8 Tf 862 654 Td (ASSISTANCE_REQUESTS) Tj ET
+0 0 0 rg BT /R 7 Tf 862 633 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 620 Td (reference_number : text) Tj ET
+0 0 0 rg BT /R 7 Tf 862 607 Td (FK association_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 594 Td (FK program_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 581 Td (requested_on : date) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 1060 603 180 67 re B
+0.08 0.35 0.53 rg 1060 647 180 23 re f
+1 1 1 rg BT /B 8 Tf 1067 654 Td (REQUEST_DOCUMENTS) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 633 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 620 Td (FK request_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 607 Td (uploaded_at : timestamptz) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 240 403 180 67 re B
+0.08 0.35 0.53 rg 240 447 180 23 re f
+1 1 1 rg BT /B 8 Tf 247 454 Td (MEMBER_DOCUMENTS) Tj ET
+0 0 0 rg BT /R 7 Tf 247 433 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 247 420 Td (FK member_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 247 407 Td (FK verified_by : uuid) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 445 390 180 80 re B
+0.08 0.35 0.53 rg 445 447 180 23 re f
+1 1 1 rg BT /B 8 Tf 452 454 Td (BENEFICIARIES) Tj ET
+0 0 0 rg BT /R 7 Tf 452 433 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 420 Td (FK member_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 407 Td (FK association_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 394 Td (monthly_income : numeric) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 650 390 180 80 re B
+0.08 0.35 0.53 rg 650 447 180 23 re f
+1 1 1 rg BT /B 8 Tf 657 454 Td (GENERATED_LIST) Tj ET
+0 0 0 rg BT /R 7 Tf 657 433 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 657 420 Td (FK request_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 657 407 Td (FK beneficiary_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 657 394 Td (rank_no / score : integer) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 855 390 180 80 re B
+0.08 0.35 0.53 rg 855 447 180 23 re f
+1 1 1 rg BT /B 8 Tf 862 454 Td (REQUEST_DECISIONS) Tj ET
+0 0 0 rg BT /R 7 Tf 862 433 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 420 Td (FK request_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 407 Td (FK decided_by : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 394 Td (decided_at : timestamptz) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 1060 403 180 67 re B
+0.08 0.35 0.53 rg 1060 447 180 23 re f
+1 1 1 rg BT /B 8 Tf 1067 454 Td (QUALIFICATION_CHECKS) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 433 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 420 Td (FK request_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 407 Td (FK verified_by : uuid) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 35 200 180 80 re B
+0.08 0.35 0.53 rg 35 257 180 23 re f
+1 1 1 rg BT /B 8 Tf 42 264 Td (AID_RECORDS) Tj ET
+0 0 0 rg BT /R 7 Tf 42 243 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 230 Td (FK member_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 217 Td (FK program_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 204 Td (received_on : date) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 240 213 180 67 re B
+0.08 0.35 0.53 rg 240 257 180 23 re f
+1 1 1 rg BT /B 8 Tf 247 264 Td (PRIORITY_LIST) Tj ET
+0 0 0 rg BT /R 7 Tf 247 243 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 247 230 Td (FK association_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 247 217 Td (rank_no / score : integer) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 445 200 180 80 re B
+0.08 0.35 0.53 rg 445 257 180 23 re f
+1 1 1 rg BT /B 8 Tf 452 264 Td (NOTIFICATIONS) Tj ET
+0 0 0 rg BT /R 7 Tf 452 243 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 230 Td (FK user_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 217 Td (FK association_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 452 204 Td (notice_time : timestamptz) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 650 213 180 67 re B
+0.08 0.35 0.53 rg 650 257 180 23 re f
+1 1 1 rg BT /B 8 Tf 657 264 Td (AUDIT_LOGS) Tj ET
+0 0 0 rg BT /R 7 Tf 657 243 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 657 230 Td (FK actor_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 657 217 Td (occurred_at : timestamptz) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 855 213 180 67 re B
+0.08 0.35 0.53 rg 855 257 180 23 re f
+1 1 1 rg BT /B 8 Tf 862 264 Td (AUDIT_CHANGES) Tj ET
+0 0 0 rg BT /R 7 Tf 862 243 Td (PK id : bigint) Tj ET
+0 0 0 rg BT /R 7 Tf 862 230 Td (FK audit_log_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 862 217 Td (old_value / new_value : jsonb) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 1060 213 180 67 re B
+0.08 0.35 0.53 rg 1060 257 180 23 re f
+1 1 1 rg BT /B 8 Tf 1067 264 Td (REPORT_HISTORY) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 243 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 230 Td (FK generated_by : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 1067 217 Td (generated_at : timestamptz) Tj ET
+1 1 1 rg 0.55 0.62 0.7 RG 35 43 180 67 re B
+0.08 0.35 0.53 rg 35 87 180 23 re f
+1 1 1 rg BT /B 8 Tf 42 94 Td (ASSOCIATION_PROFILES) Tj ET
+0 0 0 rg BT /R 7 Tf 42 73 Td (PK id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 60 Td (FK association_id : uuid) Tj ET
+0 0 0 rg BT /R 7 Tf 42 47 Td (registered_on : date) Tj ET
+0.55 0.62 0.7 RG 0.7 w 215 635 m 240 635 l S
+0.55 0.62 0.7 RG 0.7 w 330 600 m 330 510 l S
+0.55 0.62 0.7 RG 0.7 w 420 635 m 445 635 l S
+0.55 0.62 0.7 RG 0.7 w 535 600 m 535 510 l S
+0.55 0.62 0.7 RG 0.7 w 625 635 m 650 635 l S
+0.55 0.62 0.7 RG 0.7 w 740 600 m 740 510 l S
+0.55 0.62 0.7 RG 0.7 w 830 635 m 855 635 l S
+0.55 0.62 0.7 RG 0.7 w 945 600 m 945 510 l S
+0.55 0.62 0.7 RG 0.7 w 1035 635 m 1060 635 l S
+0.55 0.62 0.7 RG 0.7 w 945 600 m 1150 510 l S
+0.55 0.62 0.7 RG 0.7 w 535 435 m 535 340 l S
+0.55 0.62 0.7 RG 0.7 w 535 340 m 125 280 l S
+0.55 0.62 0.7 RG 0.7 w 330 600 m 125 110 l S
+0.55 0.62 0.7 RG 0.7 w 125 635 m 125 400 l S
+0.55 0.62 0.7 RG 0.7 w 125 400 m 535 400 l S
+0.55 0.62 0.7 RG 0.7 w 535 400 m 535 280 l S
+0.55 0.62 0.7 RG 0.7 w 125 400 m 740 400 l S
+0.55 0.62 0.7 RG 0.7 w 740 400 m 740 280 l S
+0.55 0.62 0.7 RG 0.7 w 740 235 m 945 235 l S
+0.55 0.62 0.7 RG 0.7 w 945 235 m 945 280 l S
+0.9 0.93 0.96 rg BT /R 8 Tf 35 45 Td (Legend: PK primary key | FK foreign key | Text is intentionally used only for human-readable values such as names, descriptions, email, and reference numbers.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000125 00000 n 
+0000000260 00000 n 
+0000000330 00000 n 
+0000000405 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+8194
+%%EOF
