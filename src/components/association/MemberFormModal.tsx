@@ -8,7 +8,7 @@ import type {
   MemberStatus,
 } from '../../data/associationMockData'
 import { memberPositions, splitMemberPosition } from '../../data/memberPositions'
-import { ageFromBirthDate, isSeniorAge, todayIsoDate } from '../../utils/age'
+import { isSeniorAge, todayIsoDate } from '../../utils/age'
 
 export type MemberFormInput = Omit<AssociationMember, 'id' | 'assistanceStatus'>
 
@@ -101,13 +101,13 @@ export function MemberFormModal({
       setError('Address is required.')
       return
     }
-    const calculatedAge = form.birthDate ? ageFromBirthDate(form.birthDate) : null
     if (!form.birthDate) {
       setError('Birthdate is required.')
       return
     }
-    if (calculatedAge === null) {
-      setError('Enter a valid birthdate that is not in the future.')
+    const age = Number(form.age)
+    if (!Number.isInteger(age) || age < 0 || age > 120) {
+      setError('Enter a valid age between 0 and 120.')
       return
     }
     if ((form.monthlyIncome ?? 0) <= 0) {
@@ -128,8 +128,8 @@ export function MemberFormModal({
     }
     onSave({
       ...form,
-      age: calculatedAge,
-      isSenior: isSeniorAge(calculatedAge),
+      age,
+      isSenior: isSeniorAge(age),
       name: form.name.trim(),
       contactNumber: form.contactNumber.trim(),
       address: form.address.trim(),
@@ -231,15 +231,11 @@ export function MemberFormModal({
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-gray-600">Birthdate</label>
-              <input required type="date" max={todayIsoDate()} value={form.birthDate ?? ''} onChange={(e) => {
-                const birthDate = e.target.value
-                const age = ageFromBirthDate(birthDate) ?? 0
-                setForm((prev) => ({ ...prev, birthDate, age, isSenior: isSeniorAge(age) }))
-              }} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
+              <input required type="date" max={todayIsoDate()} value={form.birthDate ?? ''} onChange={(e) => setForm((prev) => ({ ...prev, birthDate: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-gray-600">Calculated age</label>
-              <input readOnly value={form.birthDate ? form.age : ''} placeholder="Select birthdate" className="w-full cursor-not-allowed rounded-lg border border-gray-200 bg-gray-100 px-3 py-2 text-sm text-gray-600" />
+              <label className="mb-1 block text-xs font-semibold text-gray-600">Age</label>
+              <input required type="number" min={0} max={120} value={form.age ?? ''} onChange={(e) => setForm((prev) => ({ ...prev, age: Number(e.target.value) || 0, isSenior: isSeniorAge(Number(e.target.value) || 0) }))} className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-gray-600">Employment</label>
@@ -286,7 +282,7 @@ export function MemberFormModal({
 
         <div className="flex flex-wrap gap-4">
           <span className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
-            Senior Citizen: <strong>{form.birthDate ? (form.isSenior ? 'Yes' : 'No') : 'Select birthdate'}</strong>
+            Senior Citizen: <strong>{form.isSenior ? 'Yes' : 'No'}</strong>
           </span>
           <label className="flex items-center gap-2 text-sm text-gray-700">
             <input

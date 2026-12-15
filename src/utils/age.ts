@@ -18,8 +18,9 @@ export function ageFromBirthDate(birthDate: string, today = new Date()): number 
   return age >= 0 ? age : null
 }
 
-export function memberAge(member: { birthDate?: string; age: number }, today = new Date()) {
-  return member.birthDate ? ageFromBirthDate(member.birthDate, today) ?? member.age : member.age
+export function memberAge(member: { birthDate?: string; age: number }) {
+  // Age is entered manually. Birthdate is kept for reference only.
+  return member.age
 }
 
 export function isSeniorAge(age: number) {
